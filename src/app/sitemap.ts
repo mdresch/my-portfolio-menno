@@ -1,21 +1,21 @@
-// filepath: c:\Users\menno\CascadeProjects\personal-website\src\app\sitemap.ts
+// filepath: c:\\Users\\menno\\CascadeProjects\\personal-website\\src\\app\\sitemap.ts
 import { MetadataRoute } from "next";
 import path from "path";
 import fs from "fs";
 
-// Get all blog post slugs
+// Get all blog post slugs (only real posts: .md/.mdx files, not data/backup files)
 function getBlogSlugs() {
   const contentDir = path.join(process.cwd(), "content/blog");
   const filenames = fs.readdirSync(contentDir);
-  return filenames.map(filename => {
-    return filename.replace(/\.md$/, "");
-  });
+  return filenames
+    .filter(filename => /\.mdx?$/.test(filename))
+    .map(filename => filename.replace(/\.mdx?$/, ""));
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Your site URL - replace with actual domain
-  const baseUrl = "https://my-portfolio-menno.vercel.app/";
-  
+  // Your site URL - replace with actual domain (no trailing slash: paths are joined with "/...")
+  const baseUrl = "https://my-portfolio-menno.vercel.app";
+
   // Get all blog slugs
   const blogSlugs = getBlogSlugs();
 
