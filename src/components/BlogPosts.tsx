@@ -12,7 +12,7 @@ interface BlogPostsProps {
 
 export default function BlogPosts({ posts, onCategoryClick }: BlogPostsProps) {
   return (
-    <div className="grid gap-8 grid-cols-1 sm:grid-cols-2">
+    <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <article
           key={post.slug}
