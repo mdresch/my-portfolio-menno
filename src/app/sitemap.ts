@@ -6,7 +6,12 @@ import fs from "fs";
 // Get all blog post slugs (only real posts: .md/.mdx files, not data/backup files)
 function getBlogSlugs() {
   const contentDir = path.join(process.cwd(), "content/blog");
-  const filenames = fs.readdirSync(contentDir);
+  let filenames: string[] = [];
+  try {
+    filenames = fs.readdirSync(contentDir);
+  } catch {
+    return [];
+  }
   return filenames
     .filter(filename => /\.mdx?$/.test(filename))
     .map(filename => filename.replace(/\.mdx?$/, ""));
